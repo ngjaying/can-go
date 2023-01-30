@@ -44,9 +44,9 @@ func (t *Transmitter) TransmitMessage(ctx context.Context, m can.Message) error 
 // TransmitFrame transmits a CAN Frame.
 func (t *Transmitter) TransmitFrame(ctx context.Context, f can.Frame) error {
 	var scf Frame
-	scf.encodeFrame(f)
+	scf.EncodeFrame(f)
 	data := make([]byte, lengthOfFrame)
-	scf.marshalBinary(data)
+	scf.MarshalBinary(data)
 	if deadline, ok := ctx.Deadline(); ok {
 		if err := t.conn.SetWriteDeadline(deadline); err != nil {
 			return fmt.Errorf("transmit Frame: %w", err)

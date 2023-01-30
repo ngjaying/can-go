@@ -90,7 +90,7 @@ func (f *Frame) UnmarshalBinary(b []byte) {
 	copy(f.data[:], b[indexOfData:lengthOfFrame])
 }
 
-func (f *Frame) marshalBinary(b []byte) {
+func (f *Frame) MarshalBinary(b []byte) {
 	_ = b[lengthOfFrame-1] // bounds check
 	binary.LittleEndian.PutUint32(b[indexOfID:indexOfID+lengthOfID], f.idAndFlags)
 	b[indexOfDataLengthCode] = uint8(f.dataLengthCode)
@@ -107,7 +107,7 @@ func (f *Frame) DecodeFrame() can.Frame {
 	}
 }
 
-func (f *Frame) encodeFrame(cf can.Frame) {
+func (f *Frame) EncodeFrame(cf can.Frame) {
 	f.idAndFlags = cf.ID
 	if cf.IsRemote {
 		f.idAndFlags |= idFlagRemote

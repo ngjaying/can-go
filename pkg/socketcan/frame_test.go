@@ -17,7 +17,7 @@ func TestFrame_MarshalUnmarshalBinary_Property_Idempotent(t *testing.T) {
 		var f Frame
 		f.UnmarshalBinary(data[:])
 		var newData [lengthOfFrame]byte
-		f.marshalBinary(newData[:])
+		f.MarshalBinary(newData[:])
 		return newData
 	}
 	assert.NilError(t, quick.CheckEqual(f, g, nil))
@@ -78,7 +78,7 @@ func TestFrame_EncodeDecode(t *testing.T) {
 		t.Run(tt.msg, func(t *testing.T) {
 			t.Run("encode", func(t *testing.T) {
 				var actual Frame
-				actual.encodeFrame(tt.frame)
+				actual.EncodeFrame(tt.frame)
 				assert.Equal(t, tt.socketCANFrame, actual)
 			})
 			t.Run("decode", func(t *testing.T) {
