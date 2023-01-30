@@ -129,7 +129,7 @@ func (e *Emulator) Run(ctx context.Context) error {
 				return fmt.Errorf("read from udp: %w", err)
 			}
 			if !registeredSenders[src.String()] {
-				e.logger.Printf("received first frame from %s", src.String())
+				e.logger.Printf("received first Frame from %s", src.String())
 				registeredSenders[src.String()] = true
 				select {
 				case <-ctxDone:
@@ -202,16 +202,16 @@ func (e *Emulator) Receiver() (*Receiver, error) {
 	return NewReceiver(conn), nil
 }
 
-// TransmitFrame sends a CAN frame to the Emulator's multicast group.
+// TransmitFrame sends a CAN Frame to the Emulator's multicast group.
 func (e *Emulator) TransmitFrame(ctx context.Context, f can.Frame) error {
 	conn, err := udpTransceiver(e.Addr().Network(), e.Addr().String())
 	if err != nil {
-		return fmt.Errorf("transmit CAN frame: %w", err)
+		return fmt.Errorf("transmit CAN Frame: %w", err)
 	}
 	errChan := make(chan error)
 	go func() {
 		if err := NewTransmitter(conn).TransmitFrame(ctx, f); err != nil {
-			errChan <- fmt.Errorf("transmit CAN frame: %w", err)
+			errChan <- fmt.Errorf("transmit CAN Frame: %w", err)
 		}
 		close(errChan)
 	}()

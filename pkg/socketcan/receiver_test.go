@@ -28,7 +28,7 @@ func TestReceiver_ReceiveFrames_Options(t *testing.T) {
 	// no options
 	testReceive(func(*receiverOpts) {})
 
-	// frame interceptor
+	// Frame interceptor
 	run := false
 	intFunc := func(can.Frame) {
 		run = true
@@ -49,14 +49,14 @@ func TestReceiver_ReceiveFrames(t *testing.T) {
 			expectedFrames: []can.Frame{},
 		},
 		{
-			msg: "incomplete frame",
+			msg: "incomplete Frame",
 			input: []byte{
 				0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 			},
 			expectedFrames: []can.Frame{},
 		},
 		{
-			msg: "whole single frame",
+			msg: "whole single Frame",
 			input: []byte{
 				// id---------------> | dlc | padding-------> | data----------------------------------------> |
 				0x01, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x12, 0x34, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
@@ -107,26 +107,26 @@ func TestReceiver_ReceiveFrames(t *testing.T) {
 
 func TestReceiver_ReceiveErrorFrame(t *testing.T) {
 	input := []byte{
-		// frame
+		// Frame
 		// id---------------> | dlc | padding-------> | data----------------------------------------> |
 		0x01, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x12, 0x34, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-		// error frame
+		// error Frame
 		// id---------------> | dlc | padding-------> | data----------------------------------------> |
 		0x01, 0x00, 0x00, 0x20, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-		// frame
+		// Frame
 		// id---------------> | dlc | padding-------> | data----------------------------------------> |
 		0x02, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x12, 0x34, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 	}
 	receiver := NewReceiver(io.NopCloser(bytes.NewReader(input)))
-	// expect frame
+	// expect Frame
 	assert.Assert(t, receiver.Receive())
 	assert.Assert(t, !receiver.HasErrorFrame())
 	assert.Equal(t, can.Frame{ID: 0x01, Length: 2, Data: can.Data{0x12, 0x34}}, receiver.Frame())
-	// expect error frame
+	// expect error Frame
 	assert.Assert(t, receiver.Receive())
 	assert.Assert(t, receiver.HasErrorFrame())
 	assert.Equal(t, ErrorFrame{ErrorClass: ErrorClassTxTimeout}, receiver.ErrorFrame())
-	// expect frame
+	// expect Frame
 	assert.Assert(t, receiver.Receive())
 	assert.Assert(t, !receiver.HasErrorFrame())
 	assert.Equal(t, can.Frame{ID: 0x02, Length: 2, Data: can.Data{0x12, 0x34}}, receiver.Frame())

@@ -48,7 +48,7 @@ func TestDialContext_TCP(t *testing.T) {
 }
 
 func TestConn_TransmitReceiveTCP(t *testing.T) {
-	// Given: A TCP listener that writes a frame on an accepted connection
+	// Given: A TCP listener that writes a Frame on an accepted connection
 	lis, err := net.Listen("tcp", "localhost:0")
 	assert.NilError(t, err)
 	var g errgroup.Group

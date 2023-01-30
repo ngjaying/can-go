@@ -41,19 +41,19 @@ func (t *Transmitter) TransmitMessage(ctx context.Context, m can.Message) error 
 	return t.TransmitFrame(ctx, f)
 }
 
-// TransmitFrame transmits a CAN frame.
+// TransmitFrame transmits a CAN Frame.
 func (t *Transmitter) TransmitFrame(ctx context.Context, f can.Frame) error {
-	var scf frame
+	var scf Frame
 	scf.encodeFrame(f)
 	data := make([]byte, lengthOfFrame)
 	scf.marshalBinary(data)
 	if deadline, ok := ctx.Deadline(); ok {
 		if err := t.conn.SetWriteDeadline(deadline); err != nil {
-			return fmt.Errorf("transmit frame: %w", err)
+			return fmt.Errorf("transmit Frame: %w", err)
 		}
 	}
 	if _, err := t.conn.Write(data); err != nil {
-		return fmt.Errorf("transmit frame: %w", err)
+		return fmt.Errorf("transmit Frame: %w", err)
 	}
 	if t.opts.frameInterceptor != nil {
 		t.opts.frameInterceptor(f)
@@ -67,7 +67,7 @@ func (t *Transmitter) Close() error {
 }
 
 // TransmitterFrameInterceptor returns a TransmitterOption that sets the FrameInterceptor for the
-// transmitter. Only one frame interceptor can be installed.
+// transmitter. Only one Frame interceptor can be installed.
 func TransmitterFrameInterceptor(i FrameInterceptor) TransmitterOption {
 	return func(o *transmitterOpts) {
 		o.frameInterceptor = i

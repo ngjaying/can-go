@@ -53,19 +53,19 @@ func TestEmulate_SendToAll(t *testing.T) {
 				assert.NilError(t, err)
 				g.Go(func() error {
 					if ok := r.Receive(); !ok {
-						return fmt.Errorf("failed to receive CAN frame: %w", r.Err())
+						return fmt.Errorf("failed to receive CAN Frame: %w", r.Err())
 					}
 					if r.HasErrorFrame() {
-						return fmt.Errorf("received error frame: %v", r.ErrorFrame())
+						return fmt.Errorf("received error Frame: %v", r.ErrorFrame())
 					}
 					return r.Err()
 				})
 			}
-			// And then the emulator transmits a CAN frame
+			// And then the emulator transmits a CAN Frame
 			txFrame := can.Frame{ID: 42, Length: 4, Data: can.Data{1, 2, 3, 4}}
 			err = e.TransmitFrame(context.Background(), txFrame)
 			assert.NilError(t, err)
-			// Then: Every receiver should receive the frame and not return an error
+			// Then: Every receiver should receive the Frame and not return an error
 			assert.NilError(t, g.Wait())
 			cancel()
 			assert.NilError(t, eg.Wait())
@@ -134,7 +134,7 @@ func TestEmulate_ConnectMany(t *testing.T) {
 				}
 				return nil
 			})
-			// When: I connect multiple transmitters and transmit CAN frame on every transmitter
+			// When: I connect multiple transmitters and transmit CAN Frame on every transmitter
 			transmits, txCtx := errgroup.WithContext(ctx)
 			for i := 0; i < tt.noTransmitters; i++ {
 				transmits.Go(func() error {
@@ -145,7 +145,7 @@ func TestEmulate_ConnectMany(t *testing.T) {
 					tx := NewTransmitter(conn)
 					for _, frame := range tt.canFrames {
 						if err := tx.TransmitFrame(txCtx, frame); err != nil {
-							log.Printf("failed to transmit frame: %+v\n", err)
+							log.Printf("failed to transmit Frame: %+v\n", err)
 							return err
 						}
 					}
@@ -153,7 +153,7 @@ func TestEmulate_ConnectMany(t *testing.T) {
 				})
 			}
 			assert.NilError(t, transmits.Wait())
-			// Then: Every CAN frame should have been delivered to the emulator
+			// Then: Every CAN Frame should have been delivered to the emulator
 			assert.NilError(t, receiver.Wait())
 			cancel()
 			assert.NilError(t, eg.Wait())
@@ -205,10 +205,10 @@ func TestEmulate_SendReceive(t *testing.T) {
 							return fmt.Errorf("receive frames: %w", r.Err())
 						}
 						if r.HasErrorFrame() {
-							return fmt.Errorf("received error frame: %v", r.ErrorFrame())
+							return fmt.Errorf("received error Frame: %v", r.ErrorFrame())
 						}
 						if _, ok := canFrames[r.Frame().ID]; !ok {
-							return fmt.Errorf("received unexpected frame: %v", r.Frame())
+							return fmt.Errorf("received unexpected Frame: %v", r.Frame())
 						}
 					}
 					return nil
@@ -223,7 +223,7 @@ func TestEmulate_SendReceive(t *testing.T) {
 					t := NewTransmitter(conn)
 					for _, f := range canFrames {
 						if err := t.TransmitFrame(txCtx, f); err != nil {
-							return fmt.Errorf("transmit frame: %w", err)
+							return fmt.Errorf("transmit Frame: %w", err)
 						}
 					}
 					if err := conn.Close(); err != nil {
@@ -234,7 +234,7 @@ func TestEmulate_SendReceive(t *testing.T) {
 			}
 			// Then: The transmissions should not fail
 			assert.NilError(t, tx.Wait())
-			// And every receiver should receive every CAN frame
+			// And every receiver should receive every CAN Frame
 			assert.NilError(t, rx.Wait())
 			cancel()
 			assert.NilError(t, eg.Wait())
@@ -267,13 +267,13 @@ func TestEmulator_Isolation(t *testing.T) {
 		rx.Go(func() error {
 			for j := 0; j < nFrames; j++ {
 				if ok := r.Receive(); !ok {
-					return fmt.Errorf("receive frame: %w", r.Err())
+					return fmt.Errorf("receive Frame: %w", r.Err())
 				}
 				if r.HasErrorFrame() {
-					return fmt.Errorf("received error frame: %v", r.ErrorFrame())
+					return fmt.Errorf("received error Frame: %v", r.ErrorFrame())
 				}
 				if r.Frame().ID != uint32(i) {
-					return fmt.Errorf("receiver(%v) received unexpected frame: %v", i, r.Frame())
+					return fmt.Errorf("receiver(%v) received unexpected Frame: %v", i, r.Frame())
 				}
 			}
 			return nil
@@ -301,7 +301,7 @@ func TestEmulator_WaitForSenders(t *testing.T) {
 	eg.Go(func() error {
 		return e.Run(eCtx)
 	})
-	// When one transmitter is transmitting a frame
+	// When one transmitter is transmitting a Frame
 	txg := errgroup.Group{}
 	txg.Go(func() error {
 		return e.TransmitFrame(context.Background(), can.Frame{ID: 1234})
@@ -323,7 +323,7 @@ func TestEmulator_WaitForSenders_Multiple(t *testing.T) {
 	eg.Go(func() error {
 		return e.Run(eCtx)
 	})
-	// When one transmitter is transmitting a frame
+	// When one transmitter is transmitting a Frame
 	txg := errgroup.Group{}
 	txg.Go(func() error {
 		return e.TransmitFrame(context.Background(), can.Frame{ID: 1234})
