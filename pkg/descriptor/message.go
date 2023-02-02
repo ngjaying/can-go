@@ -91,7 +91,8 @@ func (m *Message) Decode(p *can.Payload) []DecodedSignal {
 // DecodeToMap decodes a can Payload into a decoded signal array.
 // Do not handle canFD yet
 func (m *Message) DecodeToMap(p *can.Frame, result map[string]interface{}) {
-	for _, s := range m.Signals {
-		result[s.Name] = s.Decode(p.Data)
+	signals := m.Decode(&can.Payload{Data: p.Data[:]})
+	for _, s := range signals {
+		result[s.Signal.Name] = s.Value
 	}
 }
