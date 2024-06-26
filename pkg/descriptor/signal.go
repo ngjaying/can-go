@@ -1,49 +1,70 @@
 package descriptor
 
 import (
+	"encoding/json"
 	"math"
 
 	"go.einride.tech/can"
 )
 
+type RawSignal struct {
+	// Name of the signal.
+	Name string `json:"name"`
+	// LongName of the signal.
+	LongName string `json:"-"`
+	// Start bit.
+	Start uint16 `json:"start"`
+	// Length in bits.
+	Length uint16 `json:"length"`
+	// IsBigEndian is true if the signal is big-endian.
+	IsBigEndian bool `json:"isBigEndian"`
+	// IsSigned is true if the signal uses raw signed values.
+	IsSigned bool `json:"isSigned"`
+	// IsMultiplexer is true if the signal is the multiplexor of a multiplexed message.
+	IsMultiplexer bool `json:"isMultiplexer"`
+	// IsMultiplexed is true if the signal is multiplexed.
+	IsMultiplexed bool `json:"isMultiplexed"`
+	// MultiplexerValue is the value of the multiplexer when this signal is present.
+	MultiplexerValue uint `json:"multiplexerValue"`
+	// Offset for real-world transform.
+	Offset float64 `json:"offset"`
+	// Scale for real-world transform.
+	Scale float64 `json:"scale"`
+	// Min real-world value.
+	Min float64 `json:"min"`
+	// Max real-world value.
+	Max float64 `json:"max"`
+	// Unit of the signal.
+	Unit string `json:"unit,omitempty"`
+	// Description of the signal.
+	Description string `json:"description,omitempty"`
+	// ValueDescriptions of the signal.
+	ValueDescriptions []*ValueDescription `json:"-"`
+	// ReceiverNodes is the list of names of the nodes receiving the signal.
+	ReceiverNodes []string `json:"-"`
+	// DefaultValue of the signal.
+	DefaultValue int `json:"-"`
+}
+
 // Signal describes a CAN signal.
 type Signal struct {
-	// Name of the signal.
-	Name string
-	// LongName of the signal.
-	LongName string
-	// Start bit.
-	Start uint16
-	// Length in bits.
-	Length uint16
-	// IsBigEndian is true if the signal is big-endian.
-	IsBigEndian bool
-	// IsSigned is true if the signal uses raw signed values.
-	IsSigned bool
-	// IsMultiplexer is true if the signal is the multiplexor of a multiplexed message.
-	IsMultiplexer bool
-	// IsMultiplexed is true if the signal is multiplexed.
-	IsMultiplexed bool
-	// MultiplexerValue is the value of the multiplexer when this signal is present.
-	MultiplexerValue uint
-	// Offset for real-world transform.
-	Offset float64
-	// Scale for real-world transform.
-	Scale float64
-	// Min real-world value.
-	Min float64
-	// Max real-world value.
-	Max float64
-	// Unit of the signal.
-	Unit string
-	// Description of the signal.
-	Description string
-	// ValueDescriptions of the signal.
-	ValueDescriptions []*ValueDescription
-	// ReceiverNodes is the list of names of the nodes receiving the signal.
-	ReceiverNodes []string
-	// DefaultValue of the signal.
-	DefaultValue int
+	RawSignal
+	// Offset int64 value to avoid precision loss
+	OffsetInt int64 `json:"-"`
+	// Int unit to convert back to float64
+	UnitInt int64 `json:"-"`
+	// AllInt is true if scale and offset are integers
+	AllInt bool `json:"-"`
+}
+
+func (s *Signal) UnmarshalJSON(data []byte) error {
+	rs := &RawSignal{}
+	err := json.Unmarshal(data, rs)
+	if err != nil {
+		return err
+	}
+	s.RawSignal = *rs
+	return nil
 }
 
 type DecodedSignal struct {

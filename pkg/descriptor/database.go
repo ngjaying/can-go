@@ -11,13 +11,13 @@ type Database struct {
 	//
 	// Example:
 	//  github.com/einride/can-databases/dbc/j1939.dbc
-	SourceFile string
+	SourceFile string `json:"source_file"`
 	// Version of the database.
-	Version string
+	Version string `json:"version"`
 	// Messages in the database.
-	Messages []*Message
+	Messages []*Message `json:"messages"`
 	// Nodes in the database.
-	Nodes []*Node
+	Nodes []*Node `json:"-"`
 }
 
 func (d *Database) Node(nodeName string) (*Node, bool) {

@@ -9,14 +9,24 @@ import (
 
 func TestMessage_MultiplexerSignal(t *testing.T) {
 	mux := &Signal{
-		Name:          "Mux",
-		IsMultiplexer: true,
+		RawSignal: RawSignal{
+			Name:          "Mux",
+			IsMultiplexer: true,
+		},
 	}
 	m := &Message{
 		Signals: []*Signal{
-			{Name: "NotMux"},
+			{
+				RawSignal: RawSignal{
+					Name: "NotMux",
+				},
+			},
 			mux,
-			{Name: "AlsoNotMux"},
+			{
+				RawSignal: RawSignal{
+					Name: "AlsoNotMux",
+				},
+			},
 		},
 	}
 	actualMux, ok := m.MultiplexerSignal()
@@ -27,8 +37,16 @@ func TestMessage_MultiplexerSignal(t *testing.T) {
 func TestMessage_MultiplexerSignal_NotFound(t *testing.T) {
 	m := &Message{
 		Signals: []*Signal{
-			{Name: "NotMux"},
-			{Name: "AlsoNotMux"},
+			{
+				RawSignal: RawSignal{
+					Name: "NotMux",
+				},
+			},
+			{
+				RawSignal: RawSignal{
+					Name: "AlsoNotMux",
+				},
+			},
 		},
 	}
 	actualMux, ok := m.MultiplexerSignal()

@@ -9,25 +9,25 @@ import (
 // Message describes a CAN message.
 type Message struct {
 	// Description of the message.
-	Name string
+	Name string `json:"name"`
 	// ID of the message.
-	ID uint32
+	ID uint32 `json:"id"`
 	// IsExtended is true if the message is an extended CAN message.
-	IsExtended bool
+	IsExtended bool `json:"-"`
 	// SendType is the message's send type.
-	SendType SendType
+	SendType SendType `json:"-"`
 	// Length in bytes.
-	Length uint16
+	Length uint16 `json:"length"`
 	// Description of the message.
-	Description string
+	Description string `json:"description,omitempty"`
 	// Signals in the message payload.
-	Signals []*Signal
+	Signals []*Signal `json:"signals"`
 	// SenderNode is the name of the node sending the message.
-	SenderNode string
+	SenderNode string `json:"-"`
 	// CycleTime is the cycle time of a cyclic message.
-	CycleTime time.Duration
+	CycleTime time.Duration `json:"-"`
 	// DelayTime is the allowed delay between cyclic message sends.
-	DelayTime time.Duration
+	DelayTime time.Duration `json:"-"`
 }
 
 // MultiplexerSignal returns the message's multiplexer signal.
