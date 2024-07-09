@@ -1,6 +1,7 @@
 package descriptor
 
 import (
+	"encoding/json"
 	"time"
 
 	"go.einride.tech/can"
@@ -28,6 +29,22 @@ type Message struct {
 	CycleTime time.Duration `json:"-"`
 	// DelayTime is the allowed delay between cyclic message sends.
 	DelayTime time.Duration `json:"-"`
+}
+
+func (m *Message) UnmarshalJSON(data []byte) error {
+	type Alias Message
+	m1 := &Alias{}
+	err := json.Unmarshal(data, m1)
+	if err != nil {
+		return err
+	}
+	for _, signal := range m1.Signals {
+		if signal.LongName == "" {
+			signal.LongName = m1.Name + Sep + signal.Name
+		}
+	}
+	*m = Message(*m1)
+	return nil
 }
 
 // MultiplexerSignal returns the message's multiplexer signal.

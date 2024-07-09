@@ -49,8 +49,8 @@ func TestSignalJson(t *testing.T) {
 
 func TestMessageJson(t *testing.T) {
 	s := &Signal{
-		Name:        "TestSignal",
-		IsSigned:    false,
+		Name:     "TestSignal",
+		LongName: "AsdmChas1Fr01$TestSignal", IsSigned: false,
 		IsBigEndian: true,
 		Offset:      -1,
 		Scale:       3.0517578125e-05,
@@ -82,8 +82,8 @@ func TestMessageJson(t *testing.T) {
 
 func TestDatabase(t *testing.T) {
 	s := &Signal{
-		Name:        "TestSignal",
-		IsSigned:    false,
+		Name:     "TestSignal",
+		LongName: "AsdmChas1Fr01$TestSignal", IsSigned: false,
 		IsBigEndian: true,
 		Offset:      -1,
 		Scale:       3.0517578125e-05,

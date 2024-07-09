@@ -28,7 +28,15 @@ type CompileResult struct {
 	Warnings []error
 }
 
+func CompileWithLongName(sourceFile string, data []byte) (*CompileResult, error) {
+	return doCompile(sourceFile, data, true)
+}
+
 func Compile(sourceFile string, data []byte) (result *CompileResult, err error) {
+	return doCompile(sourceFile, data, false)
+}
+
+func doCompile(sourceFile string, data []byte, withLongName bool) (result *CompileResult, err error) {
 	p := dbc.NewParser(sourceFile, data)
 	if err := p.Parse(); err != nil {
 		return nil, fmt.Errorf("failed to parse DBC source file: %w", err)
@@ -38,7 +46,7 @@ func Compile(sourceFile string, data []byte) (result *CompileResult, err error) 
 		db:   &descriptor.Database{SourceFile: sourceFile},
 		defs: defs,
 	}
-	c.collectDescriptors()
+	c.collectDescriptors(withLongName)
 	c.addMetadata()
 	c.sortDescriptors()
 	return &CompileResult{Database: c.db, Warnings: c.warnings}, nil
@@ -63,7 +71,7 @@ func (c *compiler) addWarning(warning error) {
 	c.warnings = append(c.warnings, warning)
 }
 
-func (c *compiler) collectDescriptors() {
+func (c *compiler) collectDescriptors(withLongName bool) {
 	for _, def := range c.defs {
 		switch def := def.(type) {
 		case *dbc.VersionDef:
@@ -94,6 +102,9 @@ func (c *compiler) collectDescriptors() {
 					Min:              signalDef.Minimum,
 					Max:              signalDef.Maximum,
 					Unit:             signalDef.Unit,
+				}
+				if withLongName {
+					signal.LongName = message.Name + descriptor.Sep + signal.Name
 				}
 				for _, receiver := range signalDef.Receivers {
 					signal.ReceiverNodes = append(signal.ReceiverNodes, string(receiver))
