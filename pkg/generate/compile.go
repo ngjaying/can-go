@@ -81,21 +81,19 @@ func (c *compiler) collectDescriptors() {
 			}
 			for _, signalDef := range def.Signals {
 				signal := &descriptor.Signal{
-					RawSignal: descriptor.RawSignal{
-						Name:             string(signalDef.Name),
-						IsBigEndian:      signalDef.IsBigEndian,
-						IsSigned:         signalDef.IsSigned,
-						IsMultiplexer:    signalDef.IsMultiplexerSwitch,
-						IsMultiplexed:    signalDef.IsMultiplexed,
-						MultiplexerValue: uint(signalDef.MultiplexerSwitch),
-						Start:            uint16(signalDef.StartBit),
-						Length:           uint16(signalDef.Size),
-						Scale:            signalDef.Factor,
-						Offset:           signalDef.Offset,
-						Min:              signalDef.Minimum,
-						Max:              signalDef.Maximum,
-						Unit:             signalDef.Unit,
-					},
+					Name:             string(signalDef.Name),
+					IsBigEndian:      signalDef.IsBigEndian,
+					IsSigned:         signalDef.IsSigned,
+					IsMultiplexer:    signalDef.IsMultiplexerSwitch,
+					IsMultiplexed:    signalDef.IsMultiplexed,
+					MultiplexerValue: uint(signalDef.MultiplexerSwitch),
+					Start:            uint16(signalDef.StartBit),
+					Length:           uint16(signalDef.Size),
+					Scale:            signalDef.Factor,
+					Offset:           signalDef.Offset,
+					Min:              signalDef.Minimum,
+					Max:              signalDef.Maximum,
+					Unit:             signalDef.Unit,
 				}
 				for _, receiver := range signalDef.Receivers {
 					signal.ReceiverNodes = append(signal.ReceiverNodes, string(receiver))

@@ -7,7 +7,8 @@ import (
 	"go.einride.tech/can"
 )
 
-type RawSignal struct {
+// Signal describes a CAN signal.
+type Signal struct {
 	// Name of the signal.
 	Name string `json:"name"`
 	// LongName of the signal.
@@ -44,11 +45,6 @@ type RawSignal struct {
 	ReceiverNodes []string `json:"-"`
 	// DefaultValue of the signal.
 	DefaultValue int `json:"-"`
-}
-
-// Signal describes a CAN signal.
-type Signal struct {
-	RawSignal
 	// Offset int64 value to avoid precision loss
 	OffsetInt int64 `json:"-"`
 	// Int unit to convert back to float64
@@ -58,12 +54,13 @@ type Signal struct {
 }
 
 func (s *Signal) UnmarshalJSON(data []byte) error {
-	rs := &RawSignal{}
+	type Alias Signal
+	rs := &Alias{}
 	err := json.Unmarshal(data, rs)
 	if err != nil {
 		return err
 	}
-	s.RawSignal = *rs
+	*s = Signal(*rs)
 	return nil
 }
 

@@ -23,17 +23,17 @@ import (
 
 func TestSignalJson(t *testing.T) {
 	s := &Signal{
-		RawSignal: RawSignal{
-			Name:        "TestSignal",
-			IsSigned:    false,
-			IsBigEndian: true,
-			Offset:      -1,
-			Scale:       3.0517578125e-05,
-			Length:      10,
-			Start:       32,
-			Min:         0,
-			Max:         1,
-		},
+		Name:        "TestSignal",
+		IsSigned:    false,
+		IsBigEndian: true,
+		Offset:      -1,
+		Scale:       3.0517578125e-05,
+		Length:      10,
+		Start:       32,
+		Min:         0,
+		Max:         1,
+		OffsetInt:   int64(-1000000000000000),
+		UnitInt:     int64(1000000000000000),
 	}
 	str, err := json.Marshal(s)
 	assert.NilError(t, err)
@@ -41,7 +41,7 @@ func TestSignalJson(t *testing.T) {
 	ns := &Signal{}
 	err = json.Unmarshal(str, ns)
 	assert.NilError(t, err)
-	assert.DeepEqual(t, ns.RawSignal, s.RawSignal)
+	assert.DeepEqual(t, ns, s)
 	assert.Equal(t, ns.AllInt, false)
 	assert.Equal(t, ns.OffsetInt, int64(-1000000000000000))
 	assert.Equal(t, ns.UnitInt, int64(1000000000000000))
@@ -49,20 +49,18 @@ func TestSignalJson(t *testing.T) {
 
 func TestMessageJson(t *testing.T) {
 	s := &Signal{
-		RawSignal: RawSignal{
-			Name:        "TestSignal",
-			IsSigned:    false,
-			IsBigEndian: true,
-			Offset:      -1,
-			Scale:       3.0517578125e-05,
-			Length:      10,
-			Start:       32,
-			Min:         0,
-			Max:         1,
-		},
-		AllInt:    false,
-		OffsetInt: int64(-1000000000000000),
-		UnitInt:   int64(1000000000000000),
+		Name:        "TestSignal",
+		IsSigned:    false,
+		IsBigEndian: true,
+		Offset:      -1,
+		Scale:       3.0517578125e-05,
+		Length:      10,
+		Start:       32,
+		Min:         0,
+		Max:         1,
+		AllInt:      false,
+		OffsetInt:   int64(-1000000000000000),
+		UnitInt:     int64(1000000000000000),
 	}
 	m := &Message{
 		Name:       "AsdmChas1Fr01",
@@ -84,20 +82,18 @@ func TestMessageJson(t *testing.T) {
 
 func TestDatabase(t *testing.T) {
 	s := &Signal{
-		RawSignal: RawSignal{
-			Name:        "TestSignal",
-			IsSigned:    false,
-			IsBigEndian: true,
-			Offset:      -1,
-			Scale:       3.0517578125e-05,
-			Length:      10,
-			Start:       32,
-			Min:         0,
-			Max:         1,
-		},
-		AllInt:    false,
-		OffsetInt: int64(-1000000000000000),
-		UnitInt:   int64(1000000000000000),
+		Name:        "TestSignal",
+		IsSigned:    false,
+		IsBigEndian: true,
+		Offset:      -1,
+		Scale:       3.0517578125e-05,
+		Length:      10,
+		Start:       32,
+		Min:         0,
+		Max:         1,
+		AllInt:      false,
+		OffsetInt:   int64(-1000000000000000),
+		UnitInt:     int64(1000000000000000),
 	}
 	m := &Message{
 		Name:       "AsdmChas1Fr01",

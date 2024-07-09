@@ -12,17 +12,15 @@ import (
 
 func TestSignal_Decode_UnsignedBigEndian(t *testing.T) {
 	s := &Signal{
-		RawSignal: RawSignal{
-			Name:        "TestSignal",
-			IsSigned:    false,
-			IsBigEndian: true,
-			Offset:      -1,
-			Scale:       3.0517578125e-05,
-			Length:      10,
-			Start:       32,
-			Min:         0,
-			Max:         1,
-		},
+		Name:        "TestSignal",
+		IsSigned:    false,
+		IsBigEndian: true,
+		Offset:      -1,
+		Scale:       3.0517578125e-05,
+		Length:      10,
+		Start:       32,
+		Min:         0,
+		Max:         1,
 	}
 	const value uint64 = 180
 
@@ -40,17 +38,15 @@ func TestSignal_Decode_UnsignedBigEndian(t *testing.T) {
 
 func TestSignal_Decode_SignedBigEndian(t *testing.T) {
 	s := &Signal{
-		RawSignal: RawSignal{
-			Name:        "TestSignal",
-			IsSigned:    true,
-			IsBigEndian: true,
-			Offset:      -1,
-			Scale:       3.0517578125e-05,
-			Length:      10,
-			Start:       32,
-			Min:         -1,
-			Max:         1,
-		},
+		Name:        "TestSignal",
+		IsSigned:    true,
+		IsBigEndian: true,
+		Offset:      -1,
+		Scale:       3.0517578125e-05,
+		Length:      10,
+		Start:       32,
+		Min:         -1,
+		Max:         1,
 	}
 	const value int64 = -180
 
@@ -68,17 +64,15 @@ func TestSignal_Decode_SignedBigEndian(t *testing.T) {
 
 func TestSignal_Decode_UnsignedLittleEndian(t *testing.T) {
 	s := &Signal{
-		RawSignal: RawSignal{
-			Name:        "TestSignal",
-			IsSigned:    false,
-			IsBigEndian: false,
-			Offset:      -1,
-			Scale:       3.0517578125e-05,
-			Length:      10,
-			Start:       32,
-			Min:         0,
-			Max:         1,
-		},
+		Name:        "TestSignal",
+		IsSigned:    false,
+		IsBigEndian: false,
+		Offset:      -1,
+		Scale:       3.0517578125e-05,
+		Length:      10,
+		Start:       32,
+		Min:         0,
+		Max:         1,
 	}
 	const value uint64 = 180
 
@@ -96,17 +90,15 @@ func TestSignal_Decode_UnsignedLittleEndian(t *testing.T) {
 
 func TestSignal_Decode_SignedLittleEndian(t *testing.T) {
 	s := &Signal{
-		RawSignal: RawSignal{
-			Name:        "TestSignal",
-			IsSigned:    true,
-			IsBigEndian: false,
-			Offset:      -1,
-			Scale:       3.0517578125e-05,
-			Length:      10,
-			Start:       32,
-			Min:         -1,
-			Max:         1,
-		},
+		Name:        "TestSignal",
+		IsSigned:    true,
+		IsBigEndian: false,
+		Offset:      -1,
+		Scale:       3.0517578125e-05,
+		Length:      10,
+		Start:       32,
+		Min:         -1,
+		Max:         1,
 	}
 	const value int64 = -180
 
@@ -124,17 +116,15 @@ func TestSignal_Decode_SignedLittleEndian(t *testing.T) {
 
 func TestSignal_UnmarshalPhysical_UnsignedBigEndian(t *testing.T) {
 	s := &Signal{
-		RawSignal: RawSignal{
-			Name:        "TestSignal",
-			IsSigned:    false,
-			IsBigEndian: true,
-			Offset:      -1,
-			Scale:       0.5,
-			Length:      10,
-			Start:       32,
-			Min:         0,
-			Max:         50,
-		},
+		Name:        "TestSignal",
+		IsSigned:    false,
+		IsBigEndian: true,
+		Offset:      -1,
+		Scale:       0.5,
+		Length:      10,
+		Start:       32,
+		Min:         0,
+		Max:         50,
 	}
 	const value uint64 = 180
 
@@ -152,17 +142,15 @@ func TestSignal_UnmarshalPhysical_UnsignedBigEndian(t *testing.T) {
 
 func TestSignal_UnmarshalPhysical_SignedBigEndian(t *testing.T) {
 	s := &Signal{
-		RawSignal: RawSignal{
-			Name:        "TestSignal",
-			IsSigned:    true,
-			IsBigEndian: true,
-			Offset:      -1,
-			Scale:       0.5,
-			Length:      10,
-			Start:       32,
-			Min:         -50,
-			Max:         0,
-		},
+		Name:        "TestSignal",
+		IsSigned:    true,
+		IsBigEndian: true,
+		Offset:      -1,
+		Scale:       0.5,
+		Length:      10,
+		Start:       32,
+		Min:         -50,
+		Max:         0,
 	}
 	const value int64 = -180
 
@@ -180,17 +168,15 @@ func TestSignal_UnmarshalPhysical_SignedBigEndian(t *testing.T) {
 
 func TestSignal_UnmarshalPhysical_UnsignedLittleEndian(t *testing.T) {
 	s := &Signal{
-		RawSignal: RawSignal{
-			Name:        "TestSignal",
-			IsSigned:    false,
-			IsBigEndian: false,
-			Offset:      -1,
-			Scale:       0.5,
-			Length:      10,
-			Start:       32,
-			Min:         0,
-			Max:         50,
-		},
+		Name:        "TestSignal",
+		IsSigned:    false,
+		IsBigEndian: false,
+		Offset:      -1,
+		Scale:       0.5,
+		Length:      10,
+		Start:       32,
+		Min:         0,
+		Max:         50,
 	}
 	const value uint64 = 180
 
@@ -208,17 +194,15 @@ func TestSignal_UnmarshalPhysical_UnsignedLittleEndian(t *testing.T) {
 
 func TestSignal_UnmarshalPhysical_SignedLittleEndian(t *testing.T) {
 	s := &Signal{
-		RawSignal: RawSignal{
-			Name:        "TestSignal",
-			IsSigned:    true,
-			IsBigEndian: false,
-			Offset:      -1,
-			Scale:       0.5,
-			Length:      10,
-			Start:       32,
-			Min:         -50,
-			Max:         0,
-		},
+		Name:        "TestSignal",
+		IsSigned:    true,
+		IsBigEndian: false,
+		Offset:      -1,
+		Scale:       0.5,
+		Length:      10,
+		Start:       32,
+		Min:         -50,
+		Max:         0,
 	}
 	const value int64 = -180
 
@@ -236,14 +220,12 @@ func TestSignal_UnmarshalPhysical_SignedLittleEndian(t *testing.T) {
 
 func TestSignal_FromPhysical_SaturatedCast(t *testing.T) {
 	s := &Signal{
-		RawSignal: RawSignal{
-			Name:   "TestSignal",
-			Offset: -1,
-			Scale:  3.0517578125e-05,
-			Min:    -1,
-			Max:    1,
-			Length: 16,
-		},
+		Name:   "TestSignal",
+		Offset: -1,
+		Scale:  3.0517578125e-05,
+		Min:    -1,
+		Max:    1,
+		Length: 16,
 	}
 	// without a saturated cast, the result would be math.MaxUint16 + 1, which would wrap around to 0
 	assert.Equal(t, uint16(math.MaxUint16), uint16(s.FromPhysical(180)))
@@ -251,11 +233,9 @@ func TestSignal_FromPhysical_SaturatedCast(t *testing.T) {
 
 func TestSignal_SaturatedCastSigned(t *testing.T) {
 	s := &Signal{
-		RawSignal: RawSignal{
-			Name:     "TestSignal",
-			IsSigned: true,
-			Length:   6,
-		},
+		Name:     "TestSignal",
+		IsSigned: true,
+		Length:   6,
 	}
 	assert.Equal(t, int64(31), s.SaturatedCastSigned(254))
 	assert.Equal(t, int64(-32), s.SaturatedCastSigned(-255))
@@ -263,23 +243,19 @@ func TestSignal_SaturatedCastSigned(t *testing.T) {
 
 func TestSignal_SaturatedCastUnsigned(t *testing.T) {
 	s := &Signal{
-		RawSignal: RawSignal{
-			Name:   "TestSignal",
-			Length: 6,
-		},
+		Name:   "TestSignal",
+		Length: 6,
 	}
 	assert.Equal(t, uint64(63), s.SaturatedCastUnsigned(255))
 }
 
 func TestSignal_UnmarshalSigned_BigEndian(t *testing.T) {
 	s := &Signal{
-		RawSignal: RawSignal{
-			Name:        "TestSignal",
-			IsSigned:    true,
-			IsBigEndian: true,
-			Length:      8,
-			Start:       32,
-		},
+		Name:        "TestSignal",
+		IsSigned:    true,
+		IsBigEndian: true,
+		Length:      8,
+		Start:       32,
 	}
 	const value int64 = -8
 	var data can.Data
@@ -289,12 +265,10 @@ func TestSignal_UnmarshalSigned_BigEndian(t *testing.T) {
 
 func TestSignal_MarshalUnsigned_BigEndian(t *testing.T) {
 	s := &Signal{
-		RawSignal: RawSignal{
-			Name:        "TestSignal",
-			IsBigEndian: true,
-			Length:      8,
-			Start:       32,
-		},
+		Name:        "TestSignal",
+		IsBigEndian: true,
+		Length:      8,
+		Start:       32,
 	}
 	const value uint64 = 8
 	var expected can.Data
@@ -306,13 +280,11 @@ func TestSignal_MarshalUnsigned_BigEndian(t *testing.T) {
 
 func TestSignal_MarshalSigned_BigEndian(t *testing.T) {
 	s := &Signal{
-		RawSignal: RawSignal{
-			Name:        "TestSignal",
-			IsSigned:    true,
-			IsBigEndian: true,
-			Length:      8,
-			Start:       32,
-		},
+		Name:        "TestSignal",
+		IsSigned:    true,
+		IsBigEndian: true,
+		Length:      8,
+		Start:       32,
 	}
 	const value int64 = -8
 	var expected can.Data
