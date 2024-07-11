@@ -1,9 +1,35 @@
+// Copyright 2024 EMQ Technologies Co., Ltd.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
 package descriptor
 
 import (
+	"encoding/json"
+	"fmt"
 	"path"
 	"strings"
 )
+
+// MultiDB defines multiple buses
+type MultiDB struct {
+	// SourceFile of the database.
+	SourceFile string `json:"sourceFile"`
+	// Version of the database.
+	Version string `json:"version"`
+	// Buses
+	Buses []*Database `json:"buses"`
+}
 
 // Database represents a CAN database.
 type Database struct {
@@ -11,13 +37,48 @@ type Database struct {
 	//
 	// Example:
 	//  github.com/einride/can-databases/dbc/j1939.dbc
-	SourceFile string `json:"source_file"`
+	SourceFile string `json:"sourceFile"`
 	// Version of the database.
 	Version string `json:"version"`
+	// Name bus name
+	BusName string `json:"name,omitempty"`
+	// Id bus id
+	Id uint8 `json:"id,omitempty"`
 	// Messages in the database.
 	Messages []*Message `json:"messages"`
 	// Nodes in the database.
 	Nodes []*Node `json:"-"`
+}
+
+func (d *Database) UnmarshalJSON(data []byte) error {
+	type Alias Database
+	m1 := &Alias{}
+	err := json.Unmarshal(data, m1)
+	if err != nil {
+		return err
+	}
+	for _, message := range m1.Messages {
+		message.Bus = m1.BusName
+		for _, signal := range message.Signals {
+			if signal.LongName == "" {
+				if HasBus {
+					signal.LongName = message.Bus + Sep
+				}
+				var frameId string
+				switch FrameName {
+				case 0:
+					frameId = message.Name
+				case 1:
+					frameId = fmt.Sprintf("0x%X", message.ID)
+				case 2:
+					frameId = message.FrameId
+				}
+				signal.LongName = signal.LongName + frameId + Sep + signal.Name
+			}
+		}
+	}
+	*d = Database(*m1)
+	return nil
 }
 
 func (d *Database) Node(nodeName string) (*Node, bool) {

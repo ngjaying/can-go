@@ -1,8 +1,6 @@
 package descriptor
 
 import (
-	"encoding/json"
-	"fmt"
 	"time"
 
 	"go.einride.tech/can"
@@ -13,7 +11,7 @@ type Message struct {
 	// Description of the message.
 	Name string `json:"name"`
 	// Bus name of the message
-	Bus string `json:"bus,omitempty"`
+	Bus string `json:"-"`
 	// ID of the message.
 	ID uint32 `json:"id"`
 	// Frame id hex string
@@ -34,34 +32,6 @@ type Message struct {
 	CycleTime time.Duration `json:"-"`
 	// DelayTime is the allowed delay between cyclic message sends.
 	DelayTime time.Duration `json:"-"`
-}
-
-func (m *Message) UnmarshalJSON(data []byte) error {
-	type Alias Message
-	m1 := &Alias{}
-	err := json.Unmarshal(data, m1)
-	if err != nil {
-		return err
-	}
-	for _, signal := range m1.Signals {
-		if signal.LongName == "" {
-			if HasBus {
-				signal.LongName = m1.Bus + Sep
-			}
-			var frameId string
-			switch FrameName {
-			case 0:
-				frameId = m1.Name
-			case 1:
-				frameId = fmt.Sprintf("0x%X", m1.ID)
-			case 2:
-				frameId = m1.FrameId
-			}
-			signal.LongName = signal.LongName + frameId + Sep + signal.Name
-		}
-	}
-	*m = Message(*m1)
-	return nil
 }
 
 // MultiplexerSignal returns the message's multiplexer signal.
