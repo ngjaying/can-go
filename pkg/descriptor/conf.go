@@ -14,4 +14,15 @@
 
 package descriptor
 
-var Sep = "$"
+// conf for long name configuration
+var (
+	Sep       = "$"
+	HasBus    = false
+	FrameName = 0 // 0 use frame name, 1 use frame id, 2 use string frame id
+)
+
+func revert() {
+	Sep = "$"
+	HasBus = false
+	FrameName = 0
+}

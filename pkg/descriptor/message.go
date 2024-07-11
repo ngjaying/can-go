@@ -2,6 +2,7 @@ package descriptor
 
 import (
 	"encoding/json"
+	"fmt"
 	"time"
 
 	"go.einride.tech/can"
@@ -11,8 +12,12 @@ import (
 type Message struct {
 	// Description of the message.
 	Name string `json:"name"`
+	// Bus name of the message
+	Bus string `json:"bus,omitempty"`
 	// ID of the message.
 	ID uint32 `json:"id"`
+	// Frame id hex string
+	FrameId string `json:"frameId,omitempty"`
 	// IsExtended is true if the message is an extended CAN message.
 	IsExtended bool `json:"-"`
 	// SendType is the message's send type.
@@ -40,7 +45,19 @@ func (m *Message) UnmarshalJSON(data []byte) error {
 	}
 	for _, signal := range m1.Signals {
 		if signal.LongName == "" {
-			signal.LongName = m1.Name + Sep + signal.Name
+			if HasBus {
+				signal.LongName = m1.Bus + Sep
+			}
+			var frameId string
+			switch FrameName {
+			case 0:
+				frameId = m1.Name
+			case 1:
+				frameId = fmt.Sprintf("0x%X", m1.ID)
+			case 2:
+				frameId = m1.FrameId
+			}
+			signal.LongName = signal.LongName + frameId + Sep + signal.Name
 		}
 	}
 	*m = Message(*m1)

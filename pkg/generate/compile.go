@@ -104,7 +104,17 @@ func (c *compiler) collectDescriptors(withLongName bool) {
 					Unit:             signalDef.Unit,
 				}
 				if withLongName {
-					signal.LongName = message.Name + descriptor.Sep + signal.Name
+					if descriptor.HasBus {
+						signal.LongName = descriptor.Sep
+					}
+					var frameId string
+					switch descriptor.FrameName {
+					case 0:
+						frameId = message.Name
+					case 1, 2:
+						frameId = fmt.Sprintf("0x%X", message.ID)
+					}
+					signal.LongName = signal.LongName + frameId + descriptor.Sep + signal.Name
 				}
 				for _, receiver := range signalDef.Receivers {
 					signal.ReceiverNodes = append(signal.ReceiverNodes, string(receiver))
