@@ -62,7 +62,7 @@ func (m *Message) Decode(p *can.Payload) []DecodedSignal {
 		}
 	}
 
-	var signals []DecodedSignal
+	signals := make([]DecodedSignal, 0, len(m.Signals))
 	for _, signal := range m.Signals {
 		var valueDesc string
 		var value float64
