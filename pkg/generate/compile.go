@@ -89,19 +89,21 @@ func (c *compiler) collectDescriptors(withLongName bool) {
 			}
 			for _, signalDef := range def.Signals {
 				signal := &descriptor.Signal{
-					Name:             string(signalDef.Name),
-					IsBigEndian:      signalDef.IsBigEndian,
-					IsSigned:         signalDef.IsSigned,
-					IsMultiplexer:    signalDef.IsMultiplexerSwitch,
-					IsMultiplexed:    signalDef.IsMultiplexed,
-					MultiplexerValue: uint(signalDef.MultiplexerSwitch),
-					Start:            uint16(signalDef.StartBit),
-					Length:           uint16(signalDef.Size),
-					Scale:            signalDef.Factor,
-					Offset:           signalDef.Offset,
-					Min:              signalDef.Minimum,
-					Max:              signalDef.Maximum,
-					Unit:             signalDef.Unit,
+					SignalContent: &descriptor.SignalContent{
+						Name:             string(signalDef.Name),
+						IsBigEndian:      signalDef.IsBigEndian,
+						IsSigned:         signalDef.IsSigned,
+						IsMultiplexer:    signalDef.IsMultiplexerSwitch,
+						IsMultiplexed:    signalDef.IsMultiplexed,
+						MultiplexerValue: uint(signalDef.MultiplexerSwitch),
+						Start:            uint16(signalDef.StartBit),
+						Length:           uint16(signalDef.Size),
+						Scale:            signalDef.Factor,
+						Offset:           signalDef.Offset,
+						Min:              signalDef.Minimum,
+						Max:              signalDef.Maximum,
+						Unit:             signalDef.Unit,
+					},
 				}
 				if signal.IsMultiplexer {
 					if message.IsMultiplex {

@@ -7,8 +7,7 @@ import (
 	"go.einride.tech/can"
 )
 
-// Signal describes a CAN signal.
-type Signal struct {
+type SignalContent struct {
 	// Name of the signal.
 	Name string `json:"name"`
 	// LongName of the signal.
@@ -51,6 +50,12 @@ type Signal struct {
 	UnitInt int64 `json:"-"`
 	// AllInt is true if scale and offset are integers
 	AllInt bool `json:"-"`
+}
+
+// Signal describes a CAN signal.
+type Signal struct {
+	*SignalContent
+	Index int `json:"-"`
 }
 
 func (s *Signal) UnmarshalJSON(data []byte) error {
