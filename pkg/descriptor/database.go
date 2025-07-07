@@ -60,6 +60,14 @@ func (d *Database) UnmarshalJSON(data []byte) error {
 	for _, message := range m1.Messages {
 		message.Bus = m1.BusName
 		for _, signal := range message.Signals {
+			if signal.IsMultiplexer {
+				if message.IsMultiplex {
+					return fmt.Errorf("multiple multiplexer signals: %s & %s", message.MultiplexerSig.Name, signal.Name)
+				} else {
+					message.IsMultiplex = true
+					message.MultiplexerSig = signal
+				}
+			}
 			if signal.LongName == "" {
 				if HasBus {
 					signal.LongName = message.Bus + Sep

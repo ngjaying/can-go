@@ -103,6 +103,14 @@ func (c *compiler) collectDescriptors(withLongName bool) {
 					Max:              signalDef.Maximum,
 					Unit:             signalDef.Unit,
 				}
+				if signal.IsMultiplexer {
+					if message.IsMultiplex {
+						c.addWarning(fmt.Errorf("multiple multiplexer signals: %s & %s", message.MultiplexerSig.Name, signal.Name))
+					} else {
+						message.IsMultiplex = true
+						message.MultiplexerSig = signal
+					}
+				}
 				if withLongName {
 					if descriptor.HasBus {
 						signal.LongName = descriptor.Sep

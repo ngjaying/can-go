@@ -20,6 +20,10 @@ type Message struct {
 	IsExtended bool `json:"-"`
 	// SendType is the message's send type.
 	SendType SendType `json:"-"`
+	// IsMultiplex is true if the message have multiplexer
+	IsMultiplex bool `json:"-"`
+	// MultiplexerSig is the multiplexer signal
+	MultiplexerSig *Signal `json:"-"`
 	// Length in bytes.
 	Length uint16 `json:"length"`
 	// Description of the message.
@@ -36,12 +40,7 @@ type Message struct {
 
 // MultiplexerSignal returns the message's multiplexer signal.
 func (m *Message) MultiplexerSignal() (*Signal, bool) {
-	for _, s := range m.Signals {
-		if s.IsMultiplexer {
-			return s, true
-		}
-	}
-	return nil, false
+	return m.MultiplexerSig, m.IsMultiplex
 }
 
 // Decode decodes a can Payload into a decoded signal array.
