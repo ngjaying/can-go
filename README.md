@@ -1,7 +1,8 @@
-:electric_plug: CAN Go
-======================
+# CAN Go (Fork)
 
-[![PkgGoDev](https://pkg.go.dev/badge/go.einride.tech/can)](https://pkg.go.dev/go.einride.tech/can) [![GoReportCard](https://goreportcard.com/badge/go.einride.tech/can)](https://goreportcard.com/report/go.einride.tech/can) [![Codecov](https://codecov.io/gh/einride/can-go/branch/master/graph/badge.svg)](https://codecov.io/gh/einride/can-go)
+> **Note:** This is a fork of [einride/can-go](https://github.com/einride/can-go).
+
+---
 
 CAN toolkit for Go programmers.
 
